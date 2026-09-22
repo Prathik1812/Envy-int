@@ -1,0 +1,28 @@
+# Real credentials and local network configs
+**/secrets.h
+**/.env
+**/.env.*
+!**/.env.example
+
+# PlatformIO build output
+**/.pio/
+**/build/
+
+# Node
+**/node_modules/
+
+# Python
+**/__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Local databases
+**/*.db
+**/*.db-journal
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

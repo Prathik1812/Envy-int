@@ -1,0 +1,1192 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* UI/UX Pro Max Design System Tokens: Real-Time Operations Monitoring */
+  --color-background: #0b1320;
+  --color-surface: #111c2e;
+  --color-surface-raised: #16243b;
+  --color-surface-hover: #1c2e4a;
+  --color-primary: #1e293b;
+  --color-secondary: #334155;
+  --color-border: #23354d;
+  --color-border-subtle: #1a283c;
+  
+  --color-foreground: #f8fafc;
+  --color-foreground-muted: #94a3b8;
+  --color-foreground-subtle: #64748b;
+
+  --color-accent: #22c55e;
+  --color-telemetry: #0ea5e9;
+  --color-warning: #f59e0b;
+  --color-destructive: #ef4444;
+  --color-purple: #a855f7;
+  --color-pink: #ec4899;
+
+  --font-sans: 'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.mono-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* App Layout */
+.scada-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.scada-sidebar {
+  width: 260px;
+  background: #080e18;
+  border-right: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px;
+  flex-shrink: 0;
+}
+
+.scada-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  margin-bottom: 14px;
+}
+
+.scada-status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+  flex-shrink: 0;
+}
+
+.scada-status-indicator.critical {
+  background: var(--color-destructive);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.9);
+  animation: scada-pulse 0.9s infinite alternate;
+}
+
+.scada-status-indicator.high {
+  background: #f97316;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.8);
+  animation: scada-pulse 1.2s infinite alternate;
+}
+
+@keyframes scada-pulse {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.25); opacity: 1; }
+}
+
+.scada-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-foreground);
+}
+
+.scada-subtitle {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--color-telemetry);
+}
+
+.scada-node-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.scada-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.scada-node-id {
+  color: #fff;
+  font-weight: 600;
+}
+
+.scada-node-type {
+  margin-left: auto;
+  color: var(--color-accent);
+  font-size: 9px;
+}
+
+/* Navigation */
+.scada-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scada-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-foreground-muted);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.18s ease;
+}
+
+.scada-nav-item:hover {
+  background: var(--color-surface);
+  color: var(--color-foreground);
+}
+
+.scada-nav-item.active {
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(14, 165, 233, 0.35);
+  color: var(--color-telemetry);
+}
+
+.scada-badge-count {
+  margin-left: auto;
+  padding: 1px 6px;
+  background: var(--color-destructive);
+  color: #fff;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+/* Sidebar Meta */
+.scada-sidebar-meta {
+  margin-top: auto;
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meta-item {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.meta-item span { color: var(--color-foreground-subtle); }
+.meta-item b { color: var(--color-foreground-muted); font-weight: 500; }
+
+.scada-stream-ctrl {
+  margin-top: 6px;
+}
+
+.scada-ctrl-btn {
+  width: 100%;
+  padding: 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.2s;
+  border: 1px solid var(--color-border);
+}
+
+.scada-ctrl-btn.streaming {
+  background: var(--color-surface);
+  color: var(--color-foreground-muted);
+}
+
+.scada-ctrl-btn.streaming:hover {
+  background: var(--color-surface-hover);
+  color: #fff;
+}
+
+.scada-ctrl-btn.paused {
+  background: rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.4);
+  color: var(--color-warning);
+}
+
+/* Main Content */
+.scada-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+/* Topbar */
+.scada-topbar {
+  background: #0c1422;
+  border-bottom: 1px solid var(--color-border);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.scada-page-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-foreground);
+  letter-spacing: -0.02em;
+}
+
+.topbar-breadcrumbs {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-foreground-subtle);
+  margin-top: 2px;
+}
+
+.topbar-breadcrumbs .highlight {
+  color: var(--color-telemetry);
+  font-weight: 600;
+}
+
+.topbar-breadcrumbs b {
+  color: var(--color-foreground-muted);
+}
+
+.topbar-right {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.scada-threat-chip, .scada-confidence-chip {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+}
+
+.chip-label {
+  font-size: 8.5px;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+.chip-value {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.scada-threat-chip.informational, .scada-threat-chip.low {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: var(--color-accent);
+}
+
+.scada-threat-chip.medium {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--color-warning);
+}
+
+.scada-threat-chip.high {
+  background: rgba(249, 115, 22, 0.15);
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  color: #f97316;
+}
+
+.scada-threat-chip.critical {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(239, 68, 68, 0.5);
+  color: var(--color-destructive);
+  animation: scada-pulse 0.9s infinite alternate;
+}
+
+.scada-confidence-chip {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-foreground-muted);
+}
+
+/* View Container */
+.view-container {
+  padding: 16px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* KPI Strip */
+.scada-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.scada-kpi-block {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.scada-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.scada-icon-box.water { background: rgba(14, 165, 233, 0.12); color: var(--color-telemetry); }
+.scada-icon-box.rain { background: rgba(59, 130, 246, 0.12); color: #3b82f6; }
+.scada-icon-box.pressure { background: rgba(168, 85, 247, 0.12); color: var(--color-purple); }
+.scada-icon-box.temp { background: rgba(249, 115, 22, 0.12); color: #f97316; }
+
+.scada-kpi-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-heading {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.05em;
+  color: var(--color-foreground-subtle);
+}
+
+.kpi-number {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--color-foreground);
+}
+
+.kpi-number small {
+  font-size: 12px;
+  font-weight: normal;
+  color: var(--color-foreground-muted);
+}
+
+.kpi-sub {
+  font-size: 10.5px;
+  color: var(--color-foreground-muted);
+}
+
+/* Semi-Circle SCADA Gauge */
+.scada-gauge {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.scada-gauge-readout {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.scada-val {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.scada-lbl {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  color: var(--color-foreground-subtle);
+}
+
+/* Main Grid: Map & Details */
+.scada-main-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 14px;
+}
+
+.scada-map-panel, .scada-telemetry-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.scada-panel-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.panel-title-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-foreground-muted);
+}
+
+.scada-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-foreground-subtle);
+  cursor: pointer;
+}
+
+.scada-checkbox-label input {
+  accent-color: var(--color-telemetry);
+}
+
+.gis-map-canvas {
+  height: 440px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #060b13;
+}
+
+/* Hotspot Beacon */
+.hotspot-pulse-wrapper { background: none; border: none; }
+.hotspot-pulse-ring {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  top: -18px;
+  left: -18px;
+  border-radius: 50%;
+  animation: hotspot-ripple 1.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+  pointer-events: none;
+}
+.hotspot-pulse-ring.critical { border: 2.5px solid var(--color-destructive); background: rgba(239, 68, 68, 0.22); }
+.hotspot-pulse-ring.high { border: 2.5px solid #f97316; background: rgba(249, 115, 22, 0.18); }
+
+.hotspot-core {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -5px;
+  left: -5px;
+  border-radius: 50%;
+}
+.hotspot-core.critical { background: var(--color-destructive); box-shadow: 0 0 10px var(--color-destructive); }
+.hotspot-core.high { background: #f97316; box-shadow: 0 0 8px #f97316; }
+
+@keyframes hotspot-ripple {
+  0% { transform: scale(0.2); opacity: 1; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* Map Popups */
+.map-popup-card {
+  padding: 4px;
+  font-family: var(--font-sans);
+}
+
+.popup-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.popup-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.popup-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  margin-left: auto;
+}
+.popup-tag.critical { background: rgba(239, 68, 68, 0.2); color: var(--color-destructive); }
+.popup-tag.high { background: rgba(249, 115, 22, 0.2); color: #f97316; }
+.popup-tag.medium { background: rgba(245, 158, 11, 0.2); color: var(--color-warning); }
+.popup-tag.low, .popup-tag.informational { background: rgba(34, 197, 94, 0.2); color: var(--color-accent); }
+
+.popup-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-foreground-muted);
+}
+.popup-table b { color: #fff; }
+
+/* Specs List */
+.scada-status-tag-online {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  color: var(--color-accent);
+}
+
+.scada-spec-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: 11.5px;
+}
+
+.spec-row span { color: var(--color-foreground-subtle); }
+.spec-row b { color: var(--color-foreground); }
+
+/* Hazard Decomposition */
+.hazard-bar-header {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--color-foreground-subtle);
+  margin-bottom: 8px;
+}
+
+.scada-hazard-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hazard-meter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.meter-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.meter-label-row span { color: var(--color-foreground-muted); }
+.meter-label-row b { font-family: var(--font-mono); color: #fff; }
+
+.meter-track {
+  height: 5px;
+  background: #090f19;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+/* VIEW 2: STREAMING CHARTS */
+.scada-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.scada-chart-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+
+.scada-chart-card.full-span {
+  grid-column: span 2;
+}
+
+.chart-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.chart-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-foreground);
+}
+
+.card-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--color-foreground-subtle);
+  background: var(--color-primary);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.telemetry-chart-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.telemetry-legend-bar {
+  display: flex;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--color-foreground-subtle);
+  margin-bottom: 6px;
+}
+
+.telemetry-legend-bar b { color: #fff; }
+
+.telemetry-svg {
+  width: 100%;
+  overflow: visible;
+}
+
+.chart-empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--color-foreground-subtle);
+  background: #090f19;
+  border-radius: 4px;
+}
+
+/* VIEW 3: HARDWARE PIN BENCH */
+.scada-bench-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.bench-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.bench-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.bench-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.bench-pin-tag {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  color: var(--color-telemetry);
+  background: rgba(14, 165, 233, 0.08);
+  padding: 2px 6px;
+  border-radius: 3px;
+  align-self: flex-start;
+}
+
+.bench-specs {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 11.5px;
+}
+
+.spec-line {
+  display: flex;
+  justify-content: space-between;
+}
+
+.spec-line span { color: var(--color-foreground-subtle); }
+.spec-line b { font-family: var(--font-mono); color: var(--color-foreground); }
+.text-green { color: var(--color-accent) !important; }
+
+/* VIEW 4: EDGE AI 1D-CNN */
+.scada-ai-header-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.ai-header-text h2 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 3px;
+}
+
+.ai-header-text p {
+  font-size: 11.5px;
+  color: var(--color-foreground-muted);
+}
+
+.ai-spec-badges {
+  display: flex;
+  gap: 6px;
+}
+
+.ai-spec-pill {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 3px 8px;
+  background: var(--color-primary);
+  border: 1px solid var(--color-secondary);
+  border-radius: 4px;
+  color: var(--color-telemetry);
+}
+
+.scada-models-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.scada-model-box {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.model-box-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.model-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.model-status-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--color-accent);
+  background: rgba(34, 197, 94, 0.1);
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+.model-description {
+  font-size: 11px;
+  color: var(--color-foreground-subtle);
+  line-height: 1.45;
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+.model-gauge-container {
+  display: flex;
+  justify-content: center;
+}
+
+.scada-fusion-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 14px 18px;
+}
+
+.scada-fusion-panel h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.scada-fusion-panel p {
+  font-size: 11.5px;
+  color: var(--color-foreground-muted);
+  line-height: 1.5;
+  margin-bottom: 10px;
+}
+
+.scada-formula-box {
+  background: #070d17;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 4px;
+  padding: 8px 12px;
+}
+
+.scada-formula-box code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-warning);
+}
+
+/* VIEW 5: INCIDENT AUDIT LOGS */
+.scada-audit-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.audit-filter-group {
+  display: flex;
+  gap: 4px;
+}
+
+.audit-filter-btn {
+  padding: 6px 12px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-foreground-muted);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.audit-filter-btn:hover, .audit-filter-btn.active {
+  background: var(--color-surface-hover);
+  border-color: var(--color-telemetry);
+  color: #fff;
+}
+
+.scada-btn-export {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: var(--color-accent);
+  text-decoration: none;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.scada-btn-export:hover {
+  background: rgba(34, 197, 94, 0.22);
+}
+
+.scada-table-container {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.scada-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.scada-table th {
+  background: #09101b;
+  padding: 10px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--color-foreground-subtle);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.scada-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.scada-table tr.row-active {
+  background: rgba(239, 68, 68, 0.04);
+}
+
+.scada-table-badge {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.scada-table-badge.critical { background: rgba(239, 68, 68, 0.2); color: var(--color-destructive); }
+.scada-table-badge.high { background: rgba(249, 115, 22, 0.2); color: #f97316; }
+.scada-table-badge.medium { background: rgba(245, 158, 11, 0.2); color: var(--color-warning); }
+.scada-table-badge.low { background: rgba(14, 165, 233, 0.2); color: var(--color-telemetry); }
+
+.status-badge-acked {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-accent);
+  font-size: 11px;
+}
+
+.status-badge-urgent {
+  color: var(--color-destructive);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+.scada-btn-table-ack {
+  padding: 4px 8px;
+  background: var(--color-primary);
+  border: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  border-radius: 4px;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+.scada-btn-table-ack:hover {
+  background: rgba(34, 197, 94, 0.2);
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.empty-table-row {
+  text-align: center;
+  padding: 24px;
+  color: var(--color-foreground-subtle);
+  font-family: var(--font-mono);
+}
+
+/* SCADA Emergency Overlay */
+.scada-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 14, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.scada-emergency-box {
+  width: 100%;
+  max-width: 540px;
+  background: #0d1624;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.8);
+}
+
+.scada-emergency-box.critical {
+  border: 1.5px solid var(--color-destructive);
+  box-shadow: 0 0 35px rgba(239, 68, 68, 0.35);
+}
+
+.scada-emergency-box.high {
+  border: 1.5px solid #f97316;
+  box-shadow: 0 0 30px rgba(249, 115, 22, 0.3);
+}
+
+.scada-emergency-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.emergency-indicator {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 3px;
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--color-destructive);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+}
+
+.scada-btn-close {
+  background: transparent;
+  border: none;
+  color: var(--color-foreground-subtle);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.scada-emergency-body h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.scada-emergency-sub {
+  font-size: 12px;
+  color: var(--color-foreground-muted);
+  margin-bottom: 16px;
+}
+
+.scada-param-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: #080e18;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 18px;
+}
+
+.scada-param {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+}
+
+.scada-param span {
+  font-size: 8.5px;
+  color: var(--color-foreground-subtle);
+}
+
+.scada-param b {
+  font-size: 14px;
+  color: #fff;
+}
+
+.scada-emergency-footer {
+  display: flex;
+  gap: 8px;
+}
+
+.scada-btn-ack, .scada-btn-locate {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 4px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: none;
+  transition: opacity 0.2s;
+}
+
+.scada-btn-ack {
+  background: var(--color-destructive);
+  color: #fff;
+}
+
+.scada-btn-locate {
+  background: var(--color-primary);
+  border: 1px solid var(--color-border);
+  color: var(--color-telemetry);
+}
+
+.scada-btn-ack:hover, .scada-btn-locate:hover {
+  opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .scada-shell { flex-direction: column; overflow-y: auto; }
+  .scada-sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--color-border); }
+  .scada-main-grid { grid-template-columns: 1fr; }
+  .scada-charts-grid { grid-template-columns: 1fr; }
+  .scada-chart-card.full-span { grid-column: span 1; }
+}

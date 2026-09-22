@@ -1,0 +1,3 @@
+# Training-only dependencies (run on a laptop, not the Raspberry Pi).
+tensorflow==2.17.0
+numpy==2.2.1

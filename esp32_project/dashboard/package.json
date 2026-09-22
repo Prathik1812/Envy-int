@@ -1,0 +1,13 @@
+{
+  "name": "environmental-intelligence-dashboard-root",
+  "version": "1.0.0",
+  "description": "Environmental Intelligence Network Dashboard (React + Node.js)",
+  "type": "module",
+  "scripts": {
+    "start": "node backend/server.js",
+    "server": "node backend/server.js",
+    "simulate": "node backend/simulate_nodes.js",
+    "frontend:dev": "npm --prefix frontend run dev",
+    "frontend:build": "npm --prefix frontend run build"
+  }
+}

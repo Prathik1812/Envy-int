@@ -1,0 +1,24 @@
+# Real credentials -- never commit. Edit esp32_firmware/include/secrets.h
+# locally; secrets.h.example is the template that IS committed.
+esp32_firmware/include/secrets.h
+
+# PlatformIO build output
+esp32_firmware/.pio/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Backend/dashboard secrets
+.env
+dashboard/.env
+
+# Node
+dashboard/frontend/node_modules/
+dashboard/frontend/dist/
+
+# OS/editor cruft
+.DS_Store
+.vscode/
