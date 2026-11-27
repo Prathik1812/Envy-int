@@ -12,7 +12,7 @@
 // history -- copy secrets.h.example to secrets.h and fill in real values
 // before building.
 #include "secrets.h"
-#define BACKEND_URL "http://192.168.0.102:8000/api/v1/telemetry"
+#define BACKEND_URL "http://10.199.60.61:8000/api/v1/telemetry"
 // Set to 1 once your backend is served over HTTPS (strongly recommended for
 // production -- plaintext HTTP means BACKEND_API_KEY and all sensor/location
 // data travel unencrypted on the Wi-Fi network). WiFiClientSecure's
@@ -37,11 +37,14 @@
 #define GPS_FALLBACK_LON NODE_LON
 
 // ---- GSM modem (SIM800A) -- DISABLED, no pins assigned in this build ----
-#define MODEM_ENABLED 0
-#define MODEM_RX_PIN -1
-#define MODEM_TX_PIN -1
-static const char* SMS_RECIPIENTS[] = {};
-#define SMS_RECIPIENTS_COUNT 0
+#define MODEM_ENABLED 1
+#define MODEM_RX_PIN 16
+#define MODEM_TX_PIN 17
+static const char* SMS_RECIPIENTS[] = {
+    "+919618740675",
+    "+918309067825"
+};
+#define SMS_RECIPIENTS_COUNT 2
 
 // ---- Sensor pins (the only pins used in this build) ----
 // ADC1 only (ADC2 conflicts with Wi-Fi)
@@ -66,11 +69,11 @@ static const char* SMS_RECIPIENTS[] = {};
 
 // PM2.5 sensor pins:
 // 1) Sharp Optical Dust Sensor (GP2Y1010AU0F / GP2Y1014AU0F - with 150 ohm + 220 uF)
-#define PIN_SHARP_LED        17     // ESP32 GPIO 17 (TX2) -> Sensor Pin 3 (LED pulse)
+#define PIN_SHARP_LED        13     // ESP32 GPIO 17 (TX2) -> Sensor Pin 3 (LED pulse)
 #define PIN_SHARP_VO         39     // ESP32 GPIO 39 (VN / ADC1_CH3) <- Sensor Pin 5 (Vo analog)
-// 2) PMS5003 UART sensor (alternative)
-#define PIN_PM25_RX          16     // ESP32 RX2 <- PMS5003 TX
-#define PIN_PM25_TX          17     // ESP32 TX2 -> PMS5003 RX
+// 2) PMS5003 UART sensor (alternative -- disabled, GPIO 16/17 dedicated to SIM800 GSM modem)
+#define PIN_PM25_RX          -1
+#define PIN_PM25_TX          -1
 
 // ---- Calibration constants (CALIBRATE before trusting -- same caveat as the
 // Raspberry Pi build's node/drivers.py: these are datasheet-typical starting

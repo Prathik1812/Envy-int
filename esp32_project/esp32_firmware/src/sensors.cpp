@@ -23,7 +23,9 @@ void IRAM_ATTR rain_pulse_isr() {
     if (now - last_rain_us > RAIN_DEBOUNCE_US) { rain_pulses++; last_rain_us = now; }
 }
 
+#if defined(PIN_PM25_RX) && PIN_PM25_RX >= 0
 static HardwareSerial pmsSerial(2);
+#endif
 
 void sensors_begin() {
     analogReadResolution(12); // ESP32 ADC1: 0-4095
@@ -49,8 +51,10 @@ void sensors_begin() {
     pinMode(PIN_SHARP_LED, OUTPUT);
     digitalWrite(PIN_SHARP_LED, HIGH); // IRED off initially
 
-    // PM2.5 sensor UART2 (alternative PMS5003)
+    // PM2.5 sensor UART2 (alternative PMS5003 -- enabled only if pins >= 0)
+#if defined(PIN_PM25_RX) && PIN_PM25_RX >= 0
     pmsSerial.begin(9600, SERIAL_8N1, PIN_PM25_RX, PIN_PM25_TX);
+#endif
 
     last_read_ms = millis();
 }
@@ -76,6 +80,7 @@ static float read_sharp_dust_pm25(int& raw_out) {
 }
 
 static bool read_pms_pm25(float& pm25_out) {
+#if defined(PIN_PM25_RX) && PIN_PM25_RX >= 0
     if (pmsSerial.available() < 32) return false;
     uint8_t buf[32];
     while (pmsSerial.available() >= 32) {
@@ -87,6 +92,10 @@ static bool read_pms_pm25(float& pm25_out) {
         }
     }
     return false;
+#else
+    (void)pm25_out;
+    return false;
+#endif
 }
 
 static float read_ultrasonic_distance_m() {
